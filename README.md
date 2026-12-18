@@ -1,5 +1,10 @@
 # ainovel-cli (Bản Tiếng Việt & Đa Ngôn Ngữ)
 
+## Nhà Văn Desktop — Windows x64
+
+Giao diện sáng tác độc lập dùng lõi đa tác nhân Go, kết nối DeepSeek, bảo mật khóa API và đóng gói NSIS. [Hướng dẫn cài đặt, cấu hình và build](desktop-nhavan/README.md) · [Bản phát hành Desktop](https://github.com/xulytiengviet/nhavan/releases) · [Trạng thái CI Windows](https://github.com/xulytiengviet/nhavan/actions/workflows/desktop-windows.yml).
+
+
 <p align="center">
   <strong>Công cụ dòng lệnh (CLI) sáng tác tiểu thuyết dài kỳ tự động bằng AI với kiến trúc Đa Agent (Multi-Agent)</strong>
 </p>
@@ -463,5 +468,5 @@ Hệ thống sẽ tự động tổng hợp các yêu cầu này vào bộ quy t
 - **TUI Framework**: [Bubble Tea](https://github.com/charmbracelet/bubbletea) & [Lip Gloss](https://github.com/charmbracelet/lipgloss)
 
 ### License
-Dự án được phân phối dưới giấy phép mã nguồn mở **MIT License**.
+Dự án sử dụng giấy phép **Apache License 2.0** theo tệp [LICENSE](LICENSE). Thành phần tái sử dụng từ FreeSeekApp có giấy phép MIT riêng trong [desktop-nhavan/vendor](desktop-nhavan/vendor).
 Bản Việt hóa và phát triển bởi cộng đồng. Chúc bạn có những tác phẩm tuyệt vời!

@@ -1,0 +1,78 @@
+name: NhaVan Desktop Windows
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'desktop-nhavan/**'
+      - 'cmd/nhavan-desktop/**'
+      - 'internal/**'
+      - 'assets/**'
+      - 'go.mod'
+      - 'go.sum'
+      - '.github/workflows/desktop-windows.yml'
+permissions:
+  contents: write
+concurrency:
+  group: nhavan-desktop-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Go tests and build
+        shell: pwsh
+        run: |
+          go test ./cmd/nhavan-desktop ./internal/host/... 
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          New-Item -ItemType Directory -Force desktop-nhavan/bin
+          go build -trimpath -ldflags "-s -w" -o desktop-nhavan/bin/nhavan-engine.exe ./cmd/nhavan-desktop
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & ./desktop-nhavan/bin/nhavan-engine.exe --selftest
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Desktop tests and package
+        working-directory: desktop-nhavan
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        run: |
+          npm install --no-audit --no-fund
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          npm test
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          npm run build:windows
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Check installer and checksum
+        shell: pwsh
+        run: |
+          $file = Get-Item desktop-nhavan/dist/NhaVan-v0.1.0-windows-x64-setup.exe
+          if ($file.Length -lt 1000000) { throw "Invalid installer" }
+          $hash = (Get-FileHash $file.FullName -Algorithm SHA256).Hash.ToLower()
+          "$hash  $($file.Name)" | Set-Content -Encoding ascii "$($file.FullName).sha256"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nhavan-desktop-windows-x64
+          path: |
+            desktop-nhavan/dist/NhaVan-v0.1.0-windows-x64-setup.exe
+            desktop-nhavan/dist/NhaVan-v0.1.0-windows-x64-setup.exe.sha256
+          if-no-files-found: error
+      - name: Publish first desktop release (main only)
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: |
+          gh release view desktop-v0.1.0 2>$null
+          if ($LASTEXITCODE -eq 0) { 
+            Write-Host "Release already exists. Existing release stays immutable; use the new workflow artifact or increment the version."
+            exit 0
+          }
+          gh release create desktop-v0.1.0 --target "${{ github.sha }}" --title "Nhà Văn Desktop v0.1.0" --notes "Bản cài Windows x64. Cấu hình API DeepSeek; kiểm tra SHA-256 trước khi cài. Chưa ký Authenticode. Khởi chạy API thực tế cần khóa riêng." desktop-nhavan/dist/NhaVan-v0.1.0-windows-x64-setup.exe desktop-nhavan/dist/NhaVan-v0.1.0-windows-x64-setup.exe.sha256
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

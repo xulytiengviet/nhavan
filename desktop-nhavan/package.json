@@ -1,0 +1,29 @@
+{
+  "name": "nhavan-desktop",
+  "version": "0.1.0",
+  "description": "Nhà Văn — Xưởng sáng tác tiểu thuyết tiếng Việt",
+  "author": "NhaVan contributors",
+  "license": "Apache-2.0",
+  "private": true,
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test.cjs && node --check ui/app.js && node --check main.cjs && node --check preload.cjs",
+    "build:windows": "electron-builder --win nsis --x64 --publish never"
+  },
+  "devDependencies": {"electron": "45.4.1", "electron-builder": "26.18.0"},
+  "build": {
+    "appId": "vn.nhavan.desktop",
+    "productName": "Nhà Văn",
+    "artifactName": "NhaVan-v${version}-windows-x64-setup.${ext}",
+    "directories": {"output": "dist"},
+    "files": ["main.cjs","preload.cjs","core.cjs","ui/**/*","vendor/**/*"],
+    "extraResources": [
+      {"from":"bin/nhavan-engine.exe","to":"nhavan-engine.exe"},
+      {"from":"../LICENSE","to":"LICENSE-NhaVan"},
+      {"from":"../assets/voice.md","to":"voice.md"}
+    ],
+    "win": {"target":"nsis"},
+    "nsis": {"oneClick":false,"perMachine":false,"allowElevation":false,"allowToChangeInstallationDirectory":true,"deleteAppDataOnUninstall":false}
+  }
+}
