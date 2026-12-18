@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8f6f0">
+<meta name="description" content="Nhà Văn Desktop — ứng dụng sáng tác tiểu thuyết dài kỳ tiếng Việt trên Windows x64, tích hợp DeepSeek và lõi đa tác nhân Go. Tải bản cài, đọc hướng dẫn, ưu nhược điểm và lưu ý bảo mật.">
+<meta property="og:title" content="Nhà Văn Desktop — Xưởng sáng tác tiếng Việt">
+<meta property="og:description" content="Từ ý tưởng đến từng chương truyện, với DeepSeek và lõi đa tác nhân NhaVan.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://xulytiengviet.github.io/nhavan/">
+<link rel="canonical" href="https://xulytiengviet.github.io/nhavan/">
+<title>Nhà Văn Desktop — Xưởng sáng tác tiếng Việt</title>
+<link rel="stylesheet" href="website/style.css">
+<script defer src="website/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Chuyển đến nội dung</a>
+<header class="header">
+ <div class="shell nav">
+  <a class="brand" href="#top" aria-label="Nhà Văn, trang chủ"><span class="brand-mark">N</span><span>Nhà Văn<small>DESKTOP</small></span></a>
+  <nav aria-label="Điều hướng chính"><a href="#tinh-nang">Tính năng</a><a href="#kien-truc">Kiến trúc</a><a href="#danh-gia">Ưu &amp; nhược điểm</a><a href="#cai-dat">Cài đặt</a></nav>
+  <a class="button button-small button-dark" href="#tai-ve">Tải về <span aria-hidden="true">↓</span></a>
+ </div>
+</header>
+<main id="main">
+ <section class="hero shell" id="top" aria-labelledby="hero-title">
+  <div class="hero-copy">
+   <p class="eyebrow"><span class="dot"></span> Windows x64 · Phiên bản 0.1.0</p>
+   <h1 id="hero-title">Mỗi ý tưởng,<br>một <em>thế giới truyện.</em></h1>
+   <p class="lead">Nhà Văn là xưởng sáng tác tiểu thuyết dài kỳ bằng tiếng Việt, kết hợp DeepSeek với hệ thống đa tác nhân để lập dàn ý, viết, biên tập và nối tiếp từng chương.</p>
+   <div class="actions"><a class="button button-dark" href="https://github.com/xulytiengviet/nhavan/releases/download/desktop-v0.1.0/NhaVan-v0.1.0-windows-x64-setup.exe">Tải Nhà Văn Desktop <span aria-hidden="true">↓</span></a><a class="button button-outline" href="https://github.com/xulytiengviet/nhavan">Xem mã nguồn <span aria-hidden="true">↗</span></a></div>
+   <p class="fineprint">Bộ cài 118,9 MiB · Không cần Docker, Go hoặc Node.js khi sử dụng. Cần Internet và API Key DeepSeek.</p>
+  </div>
+  <div class="hero-visual">
+   <div class="app-window" role="img" aria-label="Minh họa bố cục Nhà Văn: danh sách tác phẩm và chương truyện bên trái, bản thảo ở giữa, nhóm tác nhân ở bên phải. Nội dung là ví dụ minh họa.">
+    <div class="app-header"><span class="app-brand"><span class="mini-mark">N</span> Nhà Văn</span><span class="app-status"><span class="dot"></span> Kết nối DeepSeek</span><span class="window-control" aria-hidden="true">− &nbsp; □ &nbsp; ×</span></div>
+    <div class="app-layout">
+     <div class="app-sidebar">
+      <span class="app-label">TÁC PHẨM</span><div class="app-book chosen">Bên kia con nước</div>
+      <span class="app-label">CHƯƠNG ĐÃ LƯU</span>
+      <div class="app-chapter">01. Dòng sông cũ</div><div class="app-chapter chosen">02. Người trở về</div><div class="app-chapter">03. Mùa nước mới</div>
+     </div>
+     <div class="app-center">
+      <span class="app-label">TÁC PHẨM ĐANG MỞ</span><div class="app-title">Bên kia con nước</div>
+      <div class="app-metrics"><div><small>Đã hoàn thành</small><strong>3 chương</strong></div><div><small>Đang viết</small><strong>Chương 4</strong></div></div>
+      <div class="app-tabs"><span>Bản thảo</span><span>Dàn ý</span><span>Đang sáng tác</span></div>
+      <div class="app-paper"><span>CHƯƠNG 02</span><b>Người trở về</b><p>Bến sông buổi sớm phủ một lớp sương mỏng. An đứng trước chiếc cầu gỗ, nghe tiếng mái chèo khua nhẹ giữa dòng.</p><p>Đã lâu rồi, con đường trở về mới hiện ra rõ ràng đến thế.</p><div class="paper-rule"></div><div class="paper-rule short"></div></div>
+     </div>
+     <div class="app-agents"><span class="app-label">NHÓM SÁNG TÁC</span><div><i></i>Điều phối</div><div><i></i>Kiến trúc sư</div><div class="agent-on"><i></i>Người viết</div><div><i></i>Biên tập viên</div><div><i></i>Trọng tài</div><span class="app-label last-label">HOẠT ĐỘNG</span><p>Đang triển khai dàn ý</p></div>
+    </div>
+   </div>
+   <p class="preview-caption">Minh họa bố cục ứng dụng và bản thảo mẫu, không phải ảnh chụp phiên chạy thật.</p>
+  </div>
+ </section>
+ <div class="stat-band"><div class="shell stats"><div><strong>5</strong><span>Vai trò tác nhân phối hợp</span></div><div><strong>Tiếng Việt</strong><span>Ngôn ngữ sáng tác mặc định</span></div><div><strong>TXT / EPUB</strong><span>Định dạng xuất tác phẩm</span></div><div><strong>DeepSeek</strong><span>Kết nối API trực tiếp</span></div></div></div>
+
+ <section class="shell section" id="tinh-nang">
+  <div class="section-head"><div><p class="eyebrow">XƯỞNG SÁNG TÁC</p><h2>Từ trang trắng đến<br>một bản thảo hoàn chỉnh.</h2></div><p>Không phải một chatbot viết truyện một mạch. Nhà Văn giữ dàn ý, tiến độ, ngữ cảnh và các chương đã lưu để bạn quản lý một tác phẩm dài kỳ.</p></div>
+  <div class="feature-grid">
+   <article><span class="feature-icon" aria-hidden="true">✎</span><h3>Viết và biên tập theo chương</h3><p>Tạo tác phẩm từ ý tưởng, thể loại và chỉ đạo của tác giả; theo dõi dàn ý, bản thảo và hoạt động tác nhân.</p></article>
+   <article><span class="feature-icon" aria-hidden="true">↻</span><h3>Quy hoạch cuộn</h3><p>Lõi hiện có mở rộng tuyến truyện theo từng cung và tập, thay vì yêu cầu lập chi tiết toàn bộ câu chuyện ngay từ đầu.</p></article>
+   <article><span class="feature-icon" aria-hidden="true">✓</span><h3>Kiểm soát của tác giả</h3><p>Duyệt từng chương theo mặc định; có thể chuyển sang viết cuốn chiếu, tạm dừng, tiếp tục hoặc gửi chỉ đạo diễn biến.</p></article>
+   <article><span class="feature-icon" aria-hidden="true">¶</span><h3>Văn phong tiếng Việt</h3><p>Dùng bộ quy chuẩn <code>assets/voice.md</code> để hướng dẫn câu chữ tự nhiên, đối thoại, nhịp kể và hạn chế lối văn sáo rỗng.</p></article>
+   <article><span class="feature-icon" aria-hidden="true">▤</span><h3>Quản lý bản thảo cục bộ</h3><p>Lưu tác phẩm riêng biệt trên máy tính, sử dụng checkpoint của lõi Go để hỗ trợ phục hồi. Xuất TXT hoặc EPUB.</p></article>
+   <article><span class="feature-icon" aria-hidden="true">⚙</span><h3>Cấu hình mô hình linh hoạt</h3><p>DeepSeek mặc định; có thể chọn mã mô hình theo vai trò kiến trúc sư, người viết và biên tập viên.</p></article>
+  </div>
+ </section>
+
+ <section class="section architecture" id="kien-truc">
+  <div class="shell">
+   <div class="section-head"><div><p class="eyebrow">KIẾN TRÚC</p><h2>Một lõi sáng tác.<br>Năm vai trò phối hợp.</h2></div><p>Giao diện Electron kết nối trực tiếp Go Host qua JSON Lines. Điều phối viên là lớp xử lý xác định, không phải một mô hình AI riêng.</p></div>
+   <div class="architecture-layout">
+    <div class="pipeline">
+     <div class="pipe-box"><small>ỨNG DỤNG</small><b>Nhà Văn Desktop</b><span>Electron · Giao diện Việt</span></div>
+     <div class="arrow" aria-hidden="true">↓</div>
+     <div class="pipe-box pipe-accent"><small>ĐIỀU PHỐI</small><b>Coordinator / Host</b><span>Go · Tiến độ · Phục hồi phiên</span></div>
+     <div class="arrow" aria-hidden="true">↓</div>
+     <div class="pipe-grid"><div>Architect<small>Lập dàn ý</small></div><div>Writer<small>Chấp bút</small></div><div>Editor<small>Biên tập</small></div><div>Arbiter<small>Trọng tài</small></div></div>
+     <div class="arrow" aria-hidden="true">↓</div>
+     <div class="pipe-grid pipe-bottom"><div>DeepSeek API<small>Suy luận qua mạng</small></div><div>Store cục bộ<small>Chương · dàn ý · checkpoint</small></div></div>
+    </div>
+    <div class="roles">
+     <div><b>Coordinator</b><p>Quản lý bước tiếp theo, các trạng thái tiến độ và vòng đời phiên.</p></div>
+     <div><b>Architect</b><p>Thiết lập thế giới, nhân vật, dàn ý và tuyến truyện tiếp theo.</p></div>
+     <div><b>Writer</b><p>Chuyển kế hoạch thành nội dung chương truyện.</p></div>
+     <div><b>Editor</b><p>Đánh giá bản thảo, tính nhất quán và hỗ trợ chỉnh sửa.</p></div>
+     <div><b>Arbiter</b><p>Phân xử ngữ nghĩa, hỗ trợ xử lý can thiệp và các tình huống bế tắc.</p></div>
+    </div>
+   </div>
+   <div class="tech-note"><strong>DeepSeek API ≠ DeepSeek Harness.</strong> Phiên bản này sử dụng môi trường tác nhân của chính NhaVan; SDK DeepSeek Harness chính thức chưa được tích hợp trực tiếp. <a href="https://github.com/xulytiengviet/nhavan/tree/main/docs" target="_blank" rel="noopener noreferrer">Tài liệu kỹ thuật ↗</a></div>
+  </div>
+ </section>
+
+ <section class="section shell" id="danh-gia">
+  <div class="section-head"><div><p class="eyebrow">ĐÁNH GIÁ</p><h2>Ưu điểm và giới hạn.</h2></div><p>Phần mềm mã nguồn mở đang ở phiên bản đầu tiên. Cần đánh giá chất lượng chương truyện và mức sử dụng API trong thực tế.</p></div>
+  <div class="comparison">
+   <article class="compare good"><h3><span aria-hidden="true">＋</span> Ưu điểm</h3><ul><li><strong>Khởi chạy đơn giản:</strong> một bộ cài Windows, không phải tự thiết lập môi trường lập trình.</li><li><strong>Điều phối theo vai trò:</strong> tách viết, lập kế hoạch, biên tập và xử lý can thiệp.</li><li><strong>Tiếng Việt mặc định:</strong> giao diện chính và bộ quy chuẩn sáng tác tiếng Việt.</li><li><strong>Tác giả giữ quyền điều khiển:</strong> duyệt chương, chỉ đạo, tạm dừng và tiếp tục.</li><li><strong>Bản thảo lưu cục bộ:</strong> các tác phẩm tách riêng, xuất sách dạng phổ biến.</li><li><strong>Minh bạch:</strong> mã nguồn công khai và bản phát hành có SHA-256 kiểm tra toàn vẹn.</li></ul></article>
+   <article class="compare limit"><h3><span aria-hidden="true">−</span> Nhược điểm</h3><ul><li><strong>Phụ thuộc Internet:</strong> cần API Key, kết nối DeepSeek và hạn mức tài khoản; API có thể phát sinh chi phí.</li><li><strong>Không thay thế biên tập viên:</strong> AI có thể lặp ý, sai chi tiết, mâu thuẫn tuyến truyện hoặc cần viết lại.</li><li><strong>Tiểu thuyết 500+ chương:</strong> đã kiểm tra lưu trữ giả lập 501 chương, chưa nghiệm thu việc sáng tác 500 chương thực tế.</li><li><strong>Dung lượng cài đặt:</strong> khoảng 118,9 MiB, do có kèm môi trường Electron và lõi Go.</li><li><strong>Chưa ký số Authenticode:</strong> có thể gặp cảnh báo SmartScreen khi cài đặt.</li><li><strong>Windows x64:</strong> chưa công bố bộ cài macOS/Linux/Windows ARM64; một số chẩn đoán gốc còn tiếng Anh hoặc tiếng Trung.</li></ul></article>
+  </div>
+  <div class="verification"><div><span class="verified">Đã xác minh</span><h3>Build Windows thành công</h3><p>Biên dịch lõi Go, kiểm thử Desktop, đóng gói NSIS, tính checksum và xuất bản Release.</p><a href="https://github.com/xulytiengviet/nhavan/actions/runs/50251330219">Xem nhật ký build Windows ↗</a></div><div><span class="pending">Chưa nghiệm thu</span><h3>Chạy sáng tác dài kỳ</h3><p>Chưa xác nhận hoàn chỉnh trải nghiệm cài và vận hành trên PC người dùng hay chất lượng 500 chương bằng API thật. Kiểm thử CI tổng thể là quy trình riêng; không suy rộng kết quả build Windows thành toàn bộ dự án đạt chuẩn.</p></div></div>
+ </section>
+
+ <section class="section download" id="tai-ve">
+  <div class="shell">
+   <div class="section-head"><div><p class="eyebrow">TẢI XUỐNG</p><h2>Bắt đầu với Nhà Văn.</h2></div><p>Tải từ bản phát hành chính thức của repository. Luôn kiểm tra checksum và xác minh nguồn trước khi cài đặt.</p></div>
+   <div class="download-card">
+    <div class="download-icon" aria-hidden="true">N</div>
+    <div class="download-info"><span class="release-tag">v0.1.0 · Windows x64</span><h3>Nhà Văn Desktop</h3><p class="filename">NhaVan-v0.1.0-windows-x64-setup.exe</p><p>124.640.627 byte (118,9 MiB) · Phát hành ngày 18/12/2026 · Chưa ký Authenticode</p></div>
+    <a class="button button-dark" href="https://github.com/xulytiengviet/nhavan/releases/download/desktop-v0.1.0/NhaVan-v0.1.0-windows-x64-setup.exe">Tải bộ cài <span aria-hidden="true">↓</span></a>
+   </div>
+   <div class="hash-card"><div><h3>SHA-256</h3><a href="https://github.com/xulytiengviet/nhavan/releases/download/desktop-v0.1.0/NhaVan-v0.1.0-windows-x64-setup.exe.sha256">Tải tệp checksum</a></div><div class="hash-line"><code id="sha" tabindex="0">5cec03bcaef811473e2e4097b7c85c06e15571c469c7886f617017ac7a7a8bc9</code><button id="copy" type="button">Sao chép</button></div><p id="copy-status" role="status"></p></div>
+   <div class="release-links"><a href="https://github.com/xulytiengviet/nhavan/releases/tag/desktop-v0.1.0">Trang phát hành v0.1.0 ↗</a><a href="https://github.com/xulytiengviet/nhavan/releases">Tất cả bản phát hành ↗</a></div>
+  </div>
+ </section>
+
+ <section class="shell section" id="cai-dat">
+  <div class="section-head"><div><p class="eyebrow">HƯỚNG DẪN</p><h2>Cài đặt và sáng tác<br>trong bốn bước.</h2></div><p>Cần máy Windows 64-bit, đủ dung lượng ổ đĩa để cài đặt và lưu bản thảo, Internet và tài khoản DeepSeek có hạn mức API. Chưa có thông số RAM tối thiểu đã đo nghiệm thu.</p></div>
+  <div class="steps">
+   <article><span class="step-num">1</span><div><h3>Tải và kiểm tra SHA-256</h3><p>Mở PowerShell trong thư mục tải về, chạy lệnh sau và đối chiếu giá trị với SHA-256 ở trên. Nếu không khớp, không cài đặt.</p><pre><code>Get-FileHash -Algorithm SHA256 .\NhaVan-v0.1.0-windows-x64-setup.exe</code></pre></div></article>
+   <article><span class="step-num">2</span><div><h3>Cài ứng dụng Windows</h3><p>Mở tệp cài đặt đã xác minh, chọn vị trí cài và hoàn tất trình cài đặt. Nếu Windows cảnh báo do chưa ký số, kiểm tra lại nguồn và checksum; không tắt SmartScreen hay phần mềm bảo vệ để cài. Nếu không xác minh được nguồn, dừng cài đặt.</p></div></article>
+   <article><span class="step-num">3</span><div><h3>Kết nối DeepSeek</h3><p>Tạo khóa tại <a href="https://platform.deepseek.com/api_keys" target="_blank" rel="noopener noreferrer">DeepSeek Platform</a>. Trong Nhà Văn, vào <strong>Cấu hình DeepSeek</strong>, nhập API Key, chọn mô hình rồi bấm <strong>Kiểm tra &amp; lưu</strong>. Ứng dụng kiểm tra danh sách mô hình qua API.</p><div class="config-table"><div><span>Máy chủ API</span><code>https://api.deepseek.com</code></div><div><span>Mô hình mặc định</span><code>deepseek-flash</code></div><div><span>Mô hình tùy chọn</span><code>deepseek-v4-pro</code></div><div><span>Ngữ cảnh cấu hình</span><span>1.000.000 token (mặc định)</span></div></div><p class="fineprint">Mã mô hình và quyền truy cập có thể thay đổi; kiểm tra danh sách hỗ trợ của <a href="https://api-docs.deepseek.com/">DeepSeek</a>.</p></div></article>
+   <article><span class="step-num">4</span><div><h3>Tạo tác phẩm và viết chương</h3><p>Nhập tên, ý tưởng, thể loại, nhân vật và số chương mục tiêu. Bấm <strong>Khởi tạo truyện</strong>, theo dõi dàn ý, duyệt từng chương trước khi viết tiếp. Khi hoàn tất, xuất TXT hoặc EPUB.</p></div></article>
+  </div>
+  <aside class="notice" aria-labelledby="notice-title"><h3 id="notice-title">Lưu ý quan trọng khi sử dụng</h3><ul><li><b>Bảo mật khóa:</b> ứng dụng mã hóa khóa bằng kho bảo mật Windows; không chia sẻ API Key, không gửi qua chat, không đưa vào mã nguồn.</li><li><b>Quyền riêng tư:</b> bản thảo được lưu trong hồ sơ cục bộ, nhưng nội dung cần suy luận được gửi đến DeepSeek. Không đưa tài liệu bí mật nếu chưa chấp nhận chính sách xử lý dữ liệu của nhà cung cấp.</li><li><b>Kiểm soát chi phí:</b> các lượt lập kế hoạch, viết và đánh giá dùng API. Bật duyệt từng chương, thử với một chương ngắn, theo dõi hạn mức trước khi chạy tự động.</li><li><b>Sao lưu:</b> dùng nút Mở thư mục để sao lưu toàn bộ dữ liệu tác phẩm và tiến độ, không chỉ tệp TXT/EPUB. Đóng phiên sáng tác trước khi sao chép dữ liệu.</li><li><b>Chất lượng:</b> đọc lại bản thảo, đối chiếu nhân vật, mốc thời gian và bản quyền trước khi phát hành.</li></ul></aside>
+ </section>
+ <section class="section shell faq" id="hoi-dap"><div class="section-head"><div><p class="eyebrow">HỎI ĐÁP</p><h2>Các câu hỏi thường gặp.</h2></div></div>
+  <details><summary>Nhà Văn có thể chạy hoàn toàn offline không?</summary><p>Không đối với sáng tác qua DeepSeek API. Dữ liệu tác phẩm lưu cục bộ, nhưng việc gọi mô hình cần kết nối Internet. Bản giao diện Desktop v0.1.0 không tích hợp mô hình offline.</p></details>
+  <details><summary>Tôi có phải cài Python, Docker hay Go không?</summary><p>Không nếu dùng bộ cài đã đóng gói. Các công cụ phát triển chỉ cần khi tự biên dịch mã nguồn.</p></details>
+  <details><summary>Phí sử dụng được tính như thế nào?</summary><p>Nhà Văn là mã nguồn mở, không kèm phí thuê bao riêng. DeepSeek có thể tính phí API theo mô hình, token và chính sách tại thời điểm sử dụng. Xem <a href="https://api-docs.deepseek.com/quick_start/pricing/">bảng giá DeepSeek hiện hành</a>.</p></details>
+  <details><summary>Tôi có thể viết hơn 500 chương không?</summary><p>Kiến trúc có quy hoạch cuộn và dữ liệu theo chương để phục vụ tiểu thuyết dài. Đã kiểm tra lưu trữ giả lập 501 chương, nhưng chưa có bài kiểm thử thực tế 500 chương về độ nhất quán, chi phí và khả năng phục hồi dài hạn.</p></details>
+  <details><summary>DeepSeek Harness có được tích hợp chưa?</summary><p>Chưa trực tiếp. Bản này gọi DeepSeek API và dùng Host đa tác nhân NhaVan. SDK Harness chính thức là hướng mở rộng, không phải điều kiện sử dụng hiện tại.</p></details>
+ </section>
+</main>
+<footer><div class="shell footer-grid"><div><a class="brand" href="#top"><span class="brand-mark">N</span><span>Nhà Văn<small>DESKTOP</small></span></a><p>Xưởng sáng tác tiểu thuyết tiếng Việt.<br>Mã nguồn mở, kết nối API DeepSeek.</p></div><div><h3>Tài liệu</h3><a href="https://github.com/xulytiengviet/nhavan/blob/main/desktop-nhavan/README.md">Hướng dẫn Desktop</a><a href="https://github.com/xulytiengviet/nhavan/tree/main/docs">Kiến trúc lõi</a><a href="https://github.com/xulytiengviet/nhavan/issues">Báo lỗi / góp ý</a></div><div><h3>Mã nguồn &amp; giấy phép</h3><a href="https://github.com/xulytiengviet/nhavan">NhaVan — Apache 2.0</a><a href="https://github.com/WikG1018/FreeSeekApp">FreeSeekApp — MIT</a><a href="https://github.com/xulytiengviet/nhavan/blob/main/LICENSE">Giấy phép dự án</a></div></div><div class="shell footnote">Nhà Văn là ứng dụng độc lập, không phải sản phẩm chính thức của DeepSeek. © 2026 Nhóm đóng góp NhaVan.</div></footer>
+</body></html>

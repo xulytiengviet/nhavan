@@ -2,7 +2,11 @@
 
 ## Nhà Văn Desktop — Windows x64
 
-Giao diện sáng tác độc lập dùng lõi đa tác nhân Go, kết nối DeepSeek, bảo mật khóa API và đóng gói NSIS. [Hướng dẫn cài đặt, cấu hình và build](desktop-nhavan/README.md) · [Bản phát hành Desktop](https://github.com/xulytiengviet/nhavan/releases) · [Trạng thái CI Windows](https://github.com/xulytiengviet/nhavan/actions/workflows/desktop-windows.yml).
+Giao diện sáng tác độc lập dùng lõi đa tác nhân Go, kết nối DeepSeek, bảo mật khóa API và đóng gói NSIS.
+
+**[Trang giới thiệu chính thức Nhà Văn Desktop](https://xulytiengviet.github.io/nhavan/)** — tải bộ cài, SHA-256, ưu nhược điểm và hướng dẫn sử dụng.
+
+ [Hướng dẫn cài đặt, cấu hình và build](desktop-nhavan/README.md) · [Bản phát hành Desktop](https://github.com/xulytiengviet/nhavan/releases) · [Trạng thái CI Windows](https://github.com/xulytiengviet/nhavan/actions/workflows/desktop-windows.yml).
 
 
 <p align="center">
